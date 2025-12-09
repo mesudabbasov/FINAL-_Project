@@ -24,6 +24,7 @@ window.geometry('800x600+1000+80')
 window.state('zoomed')
 
 
+
 loginButtonImage = PhotoImage(file="images/loginButton.gif")
 showImage = PhotoImage(file="images/show.gif")
 hideImage = PhotoImage(file="images/hide.gif")
@@ -409,7 +410,7 @@ def formLogin():
                     labelResult.config(text="Fill all search fields!")
                     return
 
-                # Tapılan işçiləri saxla
+
                 matches = []
                 for email, data in allWorker.items():
                     if (data["name"].lower() == name.lower() and
@@ -417,17 +418,18 @@ def formLogin():
                             data["fathername"].lower() == father.lower()):
                         matches.append((email, data))
 
+
                 if len(matches) == 0:
                     labelResult.config(text="Worker not found!")
                     return
 
 
-                # Məhz 1 işçi tapıldı
+
                 labelResult.config(text="Worker found!", fg="green")
 
                 email, worker = matches[0]
 
-                # --- Edit formunu göstər ---
+
                 Label(framesag, text="City:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.30)
                 cities = ["Baki", "Gence", "Sumqayit", "Seki", "Mingecevir"]
                 comboCity = Combobox(framesag, font=("Arial", 14), values=cities, state='readonly')
@@ -478,7 +480,7 @@ def formLogin():
                 messagebox.showerror("Error", "Worker database not found!")
                 return
 
-            # --- Search fields ---
+
             Label(framesag, text="Name:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.05)
             entryName = Entry(framesag, font=("Arial", 14))
             entryName.place(relx=0.18, rely=0.05, relwidth=0.25)
@@ -520,7 +522,8 @@ def formLogin():
 
                 email_to_delete = matches[0]
 
-                # --- Confirmation ---
+
+
                 confirm = messagebox.askyesno("Confirm Delete", f"Are you sure you want to delete {name} {surname}?")
                 if confirm:
                     del allWorker[email_to_delete]
@@ -794,8 +797,4 @@ buttonSIGNUP.place(relx=0.35, rely=0.35, relwidth=0.3, relheight=0.08)
 
 
 
-
 window.mainloop()
-
-
-
