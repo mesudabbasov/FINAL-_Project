@@ -32,8 +32,8 @@ adduserPhoto = PhotoImage(file="images/addUser.gif")
 edituserPhoto = PhotoImage(file="images/editUser.gif")
 deleteuserPhoto = PhotoImage(file="images/deleteUser.gif")
 printuserPhoto = PhotoImage(file="images/listUsers.gif")
-login_button_image = PhotoImage(file="images/login.gif")
-signup_button_image = PhotoImage(file="images/signup.gif")
+login_button_image = PhotoImage(file="images/LOGIN_Button.png")
+signup_button_image = PhotoImage(file="images/SIGNUP_Button.png")
 back_button_image = PhotoImage(file="images/back.gif")
 showPropertyImage = PhotoImage(file="images/showProperty.gif")
 deleteImage = PhotoImage(file="images/delete.gif")
@@ -52,7 +52,7 @@ def formLogin():
     w = window.winfo_screenwidth()
     h = window.winfo_screenheight()
 
-    img = Image.open(r"C:\Users\user\Downloads\background_converted.png")
+    img = Image.open(r"C:\Users\user\Pictures\blue.png")
     img = img.resize((w, h), Image.LANCZOS)
 
     bg_image = ImageTk.PhotoImage(img)
@@ -113,10 +113,6 @@ def formLogin():
 
 
 
-
-
-
-
         def add_worker():
             nonlocal framesag
 
@@ -126,11 +122,10 @@ def formLogin():
             framesag.place(relx=0.2, rely=0, relwidth=1, relheight=1)
 
 
-
             w = window.winfo_screenwidth()
             h = window.winfo_screenheight()
 
-            img = Image.open(r"C:\Users\user\Pictures\download.png")
+            img = Image.open(r"C:\Users\user\Pictures\blue.png")
             img = img.resize((w, h), Image.LANCZOS)
 
             bg_image = ImageTk.PhotoImage(img)
@@ -143,107 +138,135 @@ def formLogin():
 
             try:
                 with open("allWorker.json", "r") as file:
-                    allWorkear = json.load(file)
+                    allWorker = json.load(file)
             except FileNotFoundError:
-                allWorkear = {}
+                allWorker = {}
                 with open("allWorker.json", "w") as file:
-                    json.dump(allWorkear, file, indent=4)
+                    json.dump(allWorker, file, indent=4)
             with open("allWorker.json", "r") as file:
-                allWorkear = json.load(file)
+                allWorker = json.load(file)
 
-            labelName = Label(framesag, text='Name:', bg='white', font=('Arial', 18))
+
+            labelName = Label(framesag, text='Name:', bg='#007ACC', fg='white',  font=('Arial', 18))
             labelName.place(relx=0.05, rely=0.05)
             entryName = Entry(framesag, font=('Arial', 14))
             entryName.place(relx=0.15, rely=0.05, relwidth=0.25)
 
-            labelSurname = Label(framesag, text='Surname:', bg='white', font=('Arial', 18))
+            labelSurname = Label(framesag, text='Surname:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelSurname.place(relx=0.45, rely=0.05)
             entrySurname = Entry(framesag, font=('Arial', 14))
             entrySurname.place(relx=0.60, rely=0.05, relwidth=0.25)
 
-            labelAtaadi = Label(framesag, text='Ata adi:', bg='white', font=('Arial', 18))
+            labelAtaadi = Label(framesag, text='Ata adi:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelAtaadi.place(relx=0.05, rely=0.12)
             entryAtaadi = Entry(framesag, font=('Arial', 14))
             entryAtaadi.place(relx=0.15, rely=0.12, relwidth=0.25)
 
-            labelEmail = Label(framesag, text='Email:', bg='white', font=('Arial', 18))
+            labelEmail = Label(framesag, text='Email:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelEmail.place(relx=0.45, rely=0.12)
             entryEmail = Entry(framesag, font=('Arial', 14))
             entryEmail.place(relx=0.60, rely=0.12, relwidth=0.25)
 
-            labelBirthday = Label(framesag, text='Birthday:', bg='white', font=('Arial', 18))
+            labelBirthday = Label(framesag, text='Birthday:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelBirthday.place(relx=0.05, rely=0.20)
 
             months = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avqust", "Sentyabr", "Oktyabr",
                       "Noyabr",
                       "Dekabr"]
-            days = [
-                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
-                22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
-            ]
-            years = [
-                1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959,
-                1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969,
-                1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979,
-                1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989,
-                1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999,
-                2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009,
-                2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019,
-                2020, 2021, 2022, 2023, 2024, 2025
-            ]
+
+            days = list(range(1,32))
+
+            years = list(range(1950,2008))
 
             comboboxday = Combobox(framesag, font=('Arial', 14), state='readonly', values=days)
             comboboxday.place(relx=0.15, rely=0.20, relwidth=0.1)
 
             comboboxmonth = Combobox(framesag, font=('Arial', 14), state='readonly', values=months)
-            comboboxmonth.place(relx=0.27, rely=0.20, relwidth=0.2)
+            comboboxmonth.place(relx=0.27, rely=0.20, relwidth=0.15)
 
             comboboxyear = Combobox(framesag, font=('Arial', 14), state='readonly', values=years)
-            comboboxyear.place(relx=0.50, rely=0.20, relwidth=0.15)
+            comboboxyear.place(relx=0.45, rely=0.20, relwidth=0.15)
 
-            labelGender = Label(framesag, text='Gender:', bg='white', font=('Arial', 18))
-            labelGender.place(relx=0.65, rely=0.20)
+            labelGender = Label(framesag, text='Gender:', bg='#007ACC', fg='white', font=('Arial', 18))
+            labelGender.place(relx=0.62, rely=0.20)
 
             gendersecimleri = IntVar()
             radiobutton1 = Radiobutton(framesag, text='Male', bg='white', font=('Arial', 14), value=1,
                                        variable=gendersecimleri)
-            radiobutton1.place(relx=0.70, rely=0.20)
+            radiobutton1.place(relx=0.68, rely=0.20)
             radiobutton2 = Radiobutton(framesag, text='Female', bg='white', font=('Arial', 14), value=2,
                                        variable=gendersecimleri)
-            radiobutton2.place(relx=0.75, rely=0.20)
+            radiobutton2.place(relx=0.73, rely=0.20)
 
-            labelJob = Label(framesag, text='Job:', bg='white', font=('Arial', 18))
+            labelJob = Label(framesag, text='Job:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelJob.place(relx=0.05, rely=0.30)
             job_options = ["Teacher", "Doctor", "Engineer", "Chef", "Pilot", "Police", "Developer"]
             job_var = StringVar()
             comboboxJob = Combobox(framesag, font=('Arial', 14), state='readonly', textvariable=job_var, values=job_options)
             comboboxJob.place(relx=0.15, rely=0.30, relwidth=0.25)
 
-            labelExp = Label(framesag, text='Experience:', bg='white', font=('Arial', 18))
+            labelExp = Label(framesag, text='Experience:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelExp.place(relx=0.45, rely=0.30)
             exp_options = ["<1 year", "1-3 years", ">3 years"]
             comboboxExp = Combobox(framesag, font=('Arial', 14), state='readonly', values=exp_options)
             comboboxExp.place(relx=0.60, rely=0.30, relwidth=0.25)
 
-            labelCity = Label(framesag, text='City:', bg='white', font=('Arial', 18))
+            labelCity = Label(framesag, text='City:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelCity.place(relx=0.05, rely=0.40)
             city_options = ["Baki", "Gence", "Sumqayit", "Seki", "Mingecevir"]
             comboboxCity = Combobox(framesag, font=('Arial', 14), state='readonly', values=city_options)
             comboboxCity.place(relx=0.15, rely=0.40, relwidth=0.25)
 
-            labelAddress = Label(framesag, text='Address:', bg='white', font=('Arial', 18))
+            labelAddress = Label(framesag, text='Address:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelAddress.place(relx=0.45, rely=0.40)
             entryAddress = Entry(framesag, font=('Arial', 14))
             entryAddress.place(relx=0.60, rely=0.40, relwidth=0.30)
 
-            labelAbout = Label(framesag, text='About:', bg='white', font=('Arial', 18))
+            labelAbout = Label(framesag, text='About:', bg='#007ACC', fg='white', font=('Arial', 18))
             labelAbout.place(relx=0.05, rely=0.50)
 
             textAbout = Text(framesag, font=('Arial', 14))
             textAbout.place(relx=0.15, rely=0.50, relwidth=0.75, relheight=0.25)
 
-            labelAdminError = Label(framesag, text='', fg='red', bg='white', font=('Arial', 15))
+            labelAdminError = Label(framesag, text='', fg='red',bg='#007ACC',  font=('Arial', 15))
             labelAdminError.place(relx=0.65, rely=0.80)
+
+
+
+            def update_date_by_year(year):
+                is_leap = (int(year) % 4 == 0 and int(year) % 100 != 0) or (int(year) % 400 == 0)
+
+                days_by_month = {
+                    "Yanvar": 31,
+                    "Fevral": 29 if is_leap else 28,
+                    "Mart": 31,
+                    "Aprel": 30,
+                    "May": 31,
+                    "Iyun": 30,
+                    "Iyul": 31,
+                    "Avqust": 31,
+                    "Sentyabr": 30,
+                    "Oktyabr": 31,
+                    "Noyabr": 30,
+                    "Dekabr": 31
+                }
+
+                month = comboboxmonth.get()
+                max_days = days_by_month[month]
+
+                comboboxday["values"] = list(range(1, max_days + 1))
+
+                try:
+                    if int(comboboxday.get()) > max_days:
+                        comboboxday.set(1)
+                except:
+                    comboboxday.set(1)
+
+
+            comboboxmonth.bind("<<ComboboxSelected>>", lambda e: update_date_by_year(comboboxyear.get()))
+            comboboxyear.bind("<<ComboboxSelected>>", lambda e: update_date_by_year(comboboxyear.get()))
+
+
 
 
 
@@ -265,6 +288,8 @@ def formLogin():
 
 
                 errorsAdmin = []
+
+
 
 
                 if not name:
@@ -316,8 +341,12 @@ def formLogin():
                     errorsAdmin.append("Email must end with @gmail.com or @mail.ru")
 
 
-                if email in allWorkear:
+                if email in allWorker:
                     errorsAdmin.append("This worker email already exists.")
+                for worker in allWorker.values():
+                    if worker["name"] == name and worker["surname"] == surname and worker["fathername"] == father:
+                        errorsAdmin.append("This worker already exists")
+                        break
 
 
                 if errorsAdmin:
@@ -340,17 +369,33 @@ def formLogin():
                 }
 
 
-                allWorkear[email] = new_worker
+                allWorker[email] = new_worker
 
                 with open("allWorker.json", "w") as file:
-                    json.dump(allWorkear, file, indent=4)
+                    json.dump(allWorker, file, indent=4)
 
 
-                labelAdminError.config(text="", bg="white")
+                labelAdminError.config(text="", bg='blue', fg='white',)
                 messagebox.showinfo("Success", "Worker added successfully!")
 
+                entryName.delete(0, END)
+                entrySurname.delete(0, END)
+                entryAtaadi.delete(0, END)
+                entryEmail.delete(0, END)
+                comboboxday.set(1)
+                comboboxmonth.set('Yanvar')
+                comboboxyear.set(1950)
+                gendersecimleri.set(1)
+                comboboxJob.set('')
+                comboboxExp.set('<1 year')
+                comboboxCity.set('Baki')
+                entryAddress.delete(0, END)
+                textAbout.delete("1.0", END)
+
+
+
             Button(framesag, text='Save Worker', bg='lightgreen', image=adduserPhoto, font=('Arial', 18),
-                command=save_worker).place(x=300, y=620)
+                command=save_worker).place(relx=0.15, rely=0.80)
 
 
 
@@ -358,13 +403,13 @@ def formLogin():
             entrySurname.delete(0, END)
             entryAtaadi.delete(0, END)
             entryEmail.delete(0, END)
-            comboboxday.set("")
-            comboboxmonth.set("")
-            comboboxyear.set("")
-            gendersecimleri.set(0)
-            comboboxJob.set("")
-            comboboxExp.set("")
-            comboboxCity.set("")
+            comboboxday.set(1)
+            comboboxmonth.set('Yanvar')
+            comboboxyear.set(1950)
+            gendersecimleri.set(1)
+            comboboxJob.set('')
+            comboboxExp.set('<1 year')
+            comboboxCity.set('Baki')
             entryAddress.delete(0, END)
             textAbout.delete("1.0", END)
 
@@ -377,6 +422,21 @@ def formLogin():
             framesag = Frame(frameAdmin, bg="white")
             framesag.place(relx=0.2, rely=0, relwidth=1, relheight=1)
 
+
+            w = window.winfo_screenwidth()
+            h = window.winfo_screenheight()
+
+            img = Image.open(r"C:\Users\user\Pictures\blue.png")
+            img = img.resize((w, h), Image.LANCZOS)
+
+            bg_image = ImageTk.PhotoImage(img)
+
+            bg_label = Label(framesag, image=bg_image)
+            bg_label.image = bg_image
+            bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+
+
             try:
                 with open("allWorker.json", "r") as file:
                     allWorker = json.load(file)
@@ -386,19 +446,19 @@ def formLogin():
 
 
 
-            Label(framesag, text="Name:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.05)
+            Label(framesag, text="Name:", bg="#007ACC", font=("Arial", 16)).place(relx=0.05, rely=0.05)
             entryName = Entry(framesag, font=("Arial", 14))
             entryName.place(relx=0.18, rely=0.05, relwidth=0.25)
 
-            Label(framesag, text="Surname:", bg="white", font=("Arial", 16)).place(relx=0.45, rely=0.05)
+            Label(framesag, text="Surname:", bg="#007ACC", font=("Arial", 16)).place(relx=0.45, rely=0.05)
             entrySurname = Entry(framesag, font=("Arial", 14))
             entrySurname.place(relx=0.63, rely=0.05, relwidth=0.25)
 
-            Label(framesag, text="Father name:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.12)
+            Label(framesag, text="Father name:", bg="#007ACC", font=("Arial", 16)).place(relx=0.05, rely=0.12)
             entryFather = Entry(framesag, font=("Arial", 14))
             entryFather.place(relx=0.18, rely=0.12, relwidth=0.25)
 
-            labelResult = Label(framesag, text="", bg="white", fg="red", font=("Arial", 14))
+            labelResult = Label(framesag, text="", bg="#007ACC", fg="red", font=("Arial", 14))
             labelResult.place(relx=0.05, rely=0.20)
 
             def search_worker():
@@ -425,23 +485,23 @@ def formLogin():
 
 
 
-                labelResult.config(text="Worker found!", fg="green")
+                labelResult.config(text="Worker found!", bg='#007ACC',)
 
                 email, worker = matches[0]
 
 
-                Label(framesag, text="City:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.30)
+                Label(framesag, text="City:", bg="#007ACC", font=("Arial", 16)).place(relx=0.05, rely=0.30)
                 cities = ["Baki", "Gence", "Sumqayit", "Seki", "Mingecevir"]
                 comboCity = Combobox(framesag, font=("Arial", 14), values=cities, state='readonly')
                 comboCity.place(relx=0.18, rely=0.30, relwidth=0.25)
                 comboCity.set(worker["city"])
 
-                Label(framesag, text="Address:", bg="white", font=("Arial", 16)).place(relx=0.45, rely=0.30)
+                Label(framesag, text="Address:", bg="#007ACC", font=("Arial", 16)).place(relx=0.45, rely=0.30)
                 entryAddress = Entry(framesag, font=("Arial", 14))
                 entryAddress.place(relx=0.63, rely=0.30, relwidth=0.3)
                 entryAddress.insert(0, worker["address"])
 
-                Label(framesag, text="Job:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.38)
+                Label(framesag, text="Job:", bg="#007ACC", font=("Arial", 16)).place(relx=0.05, rely=0.38)
                 jobs = ["Teacher", "Doctor", "Engineer", "Chef", "Pilot", "Police", "Developer"]
                 comboJob = Combobox(framesag, font=("Arial", 14), values=jobs, state='readonly')
                 comboJob.place(relx=0.18, rely=0.38, relwidth=0.25)
@@ -473,6 +533,20 @@ def formLogin():
             framesag = Frame(frameAdmin, bg="white")
             framesag.place(relx=0.2, rely=0, relwidth=1, relheight=1)
 
+
+            w = window.winfo_screenwidth()
+            h = window.winfo_screenheight()
+
+            img = Image.open(r"C:\Users\user\Pictures\blue.png")
+            img = img.resize((w, h), Image.LANCZOS)
+
+            bg_image = ImageTk.PhotoImage(img)
+
+            bg_label = Label(framesag, image=bg_image)
+            bg_label.image = bg_image
+            bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+
             try:
                 with open("allWorker.json", "r") as file:
                     allWorker = json.load(file)
@@ -481,19 +555,19 @@ def formLogin():
                 return
 
 
-            Label(framesag, text="Name:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.05)
+            Label(framesag, text="Name:", bg="#007ACC", font=("Arial", 16)).place(relx=0.05, rely=0.05)
             entryName = Entry(framesag, font=("Arial", 14))
             entryName.place(relx=0.18, rely=0.05, relwidth=0.25)
 
-            Label(framesag, text="Surname:", bg="white", font=("Arial", 16)).place(relx=0.45, rely=0.05)
+            Label(framesag, text="Surname:", bg="#007ACC", font=("Arial", 16)).place(relx=0.45, rely=0.05)
             entrySurname = Entry(framesag, font=("Arial", 14))
             entrySurname.place(relx=0.63, rely=0.05, relwidth=0.25)
 
-            Label(framesag, text="Father name:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.12)
+            Label(framesag, text="Father name:", bg="#007ACC", font=("Arial", 16)).place(relx=0.05, rely=0.12)
             entryFather = Entry(framesag, font=("Arial", 14))
             entryFather.place(relx=0.18, rely=0.12, relwidth=0.25)
 
-            labelResult = Label(framesag, text="", bg="white", fg="red", font=("Arial", 14))
+            labelResult = Label(framesag, text="", bg="#007ACC", fg="red", font=("Arial", 14))
             labelResult.place(relx=0.05, rely=0.20)
 
             def search_and_delete():
@@ -502,7 +576,7 @@ def formLogin():
                 father = entryFather.get().strip()
 
                 if not name or not surname or not father:
-                    labelResult.config(text="Fill all search fields!")
+                    labelResult.config(text="Fill all search fields!", bg='#007ACC')
                     return
 
                 matches = []
@@ -516,9 +590,6 @@ def formLogin():
                     labelResult.config(text="Worker not found!")
                     return
 
-                if len(matches) > 1:
-                    labelResult.config(text="More than 1 worker found!")
-                    return
 
                 email_to_delete = matches[0]
 
@@ -535,7 +606,7 @@ def formLogin():
                     entrySurname.delete(0, END)
                     entryFather.delete(0, END)
                 else:
-                    labelResult.config(text="Deletion cancelled.", fg="blue")
+                    labelResult.config(text="Deletion cancelled.", bg='#007ACC', fg="blue")
 
             Button(framesag, text="Delete Worker", font=("Arial", 16), image=deleteImage, bg="red", fg="white",
                    command=search_and_delete).place(relx=0.40, rely=0.30)
@@ -548,6 +619,20 @@ def formLogin():
             framesag = Frame(frameAdmin, bg="white")
             framesag.place(relx=0.2, rely=0, relwidth=1, relheight=1)
 
+
+            w = window.winfo_screenwidth()
+            h = window.winfo_screenheight()
+
+            img = Image.open(r"C:\Users\user\Pictures\blue.png")
+            img = img.resize((w, h), Image.LANCZOS)
+
+            bg_image = ImageTk.PhotoImage(img)
+
+            bg_label = Label(framesag, image=bg_image)
+            bg_label.image = bg_image
+            bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+
             try:
                 with open("allWorker.json", "r") as file:
                     allWorker = json.load(file)
@@ -555,20 +640,20 @@ def formLogin():
                 messagebox.showerror("Error", "Worker database not found!")
                 return
 
-            Label(framesag, text="Filter by Job:", bg="white", font=("Arial", 16)).place(relx=0.05, rely=0.02)
+            Label(framesag, text="Filter by Job:", bg="#007ACC", font=("Arial", 16)).place(relx=0.05, rely=0.02)
             jobs = ["All", "Teacher", "Doctor", "Engineer", "Chef", "Pilot", "Police", "Developer"]
             comboJobFilter = Combobox(framesag, font=("Arial", 14), values=jobs, state='readonly')
-            comboJobFilter.place(relx=0.25, rely=0.02, relwidth=0.25)
+            comboJobFilter.place(relx=0.12, rely=0.02, relwidth=0.25)
             comboJobFilter.set("All")
 
-            Label(framesag, text="Sort by:", bg="white", font=("Arial", 16)).place(relx=0.55, rely=0.02)
+            Label(framesag, text="Sort by:", bg="#007ACC", font=("Arial", 16)).place(relx=0.4, rely=0.02)
             sort_options = ["Name", "Surname", "Job"]
             comboSort = Combobox(framesag, font=("Arial", 14), values=sort_options, state='readonly')
-            comboSort.place(relx=0.65, rely=0.02, relwidth=0.25)
+            comboSort.place(relx=0.45, rely=0.02, relwidth=0.25)
             comboSort.set("Name")
 
             textWorkers = Text(framesag, font=("Arial", 14))
-            textWorkers.place(relx=0.05, rely=0.10, relwidth=0.9, relheight=0.85)
+            textWorkers.place(relx=0.05, rely=0.10, relwidth=0.7, relheight=0.8)
 
             def show_workers():
                 job_filter = comboJobFilter.get()
@@ -593,7 +678,7 @@ def formLogin():
                 for w in filtered_workers:
                     textWorkers.insert(END, f'{w["name"]} {w["surname"]} {w["fathername"]} - {w["job"]}\n')
 
-            Button(framesag, text="Show", font=("Arial", 16), bg="lightblue", image=showPropertyImage, command=show_workers).place(relx=0.45,
+            Button(framesag, text="Show", font=("Arial", 16), bg="lightblue", image=showPropertyImage, command=show_workers).place(relx=0.75,
                                                                                                                                    rely=0.02)
 
         btn_add_worker = Button(framesol, text='Add worker', image=adduserPhoto, command=add_worker)
@@ -613,13 +698,13 @@ def formLogin():
     btnBack = Button(frameLogin, text="Back", bg="White", image=back_button_image, command=back)
     btnBack.place(relx = 0.05, rely= 0.05, relwidth=0.1, relheight =0.05)
 
-    labelMail = Label(frameLogin, text='Mail:',bg='white',font=('Arial',25))
+    labelMail = Label(frameLogin, text='Mail:',bg='#151ED6', fg='white',  font=('Arial',25))
     labelMail.place(relx=0.2, rely=0.15)
 
-    labelPassword = Label(frameLogin, text='Password:',bg='white',font=('Arial',25))
+    labelPassword = Label(frameLogin, text='Password:',bg='#3B43D3', fg='white', font=('Arial',25))
     labelPassword.place(relx=0.2, rely=0.25)
 
-    labelInfo = Label(frameLogin, text="",bg='white',fg='red',font=('Arial',20))
+    labelInfo = Label(frameLogin, text="", bg='#2E48C3', fg='red',font=('Arial',20))
     labelInfo.place(relx=0.2, rely=0.35)
 
     entryMail = Entry(frameLogin,bg='white',fg='black',font=('Arial',25))
@@ -644,7 +729,7 @@ def formSignUp():
     w = window.winfo_screenwidth()
     h = window.winfo_screenheight()
 
-    img = Image.open(r"C:\Users\user\Pictures\images.png")
+    img = Image.open(r"C:\Users\user\Pictures\purple.png")
     img = img.resize((w, h), Image.LANCZOS)
 
     bg_image = ImageTk.PhotoImage(img)
@@ -721,31 +806,27 @@ def formSignUp():
             formLogin()
 
 
-    labelName = Label(frameSignUp,text='name:',bg='white',font=('arial',25))
+    labelName = Label(frameSignUp,text='name:', bg="#1b103a", fg="white", font=('arial',25))
     labelName.place(relx=0.1, rely=0.1)
-    entryName = Entry(frameSignUp, bg='white',fg='black',font=('arial',15))
+    entryName = Entry(frameSignUp, bg='white',font=('arial',15))
     entryName.place(relx=0.25, rely=0.1, relwidth=0.25)
 
-    labelSurname = Label(frameSignUp,text='surName:',bg='white',font=('arial',25))
+    labelSurname = Label(frameSignUp,text='surname:',bg="#1b103a",fg='white', font=('arial',25))
     labelSurname.place(relx=0.55, rely=0.1)
-    entrySurname = Entry(frameSignUp, bg='white', fg='black', font=('arial', 15))
+    entrySurname = Entry(frameSignUp, bg='white', font=('arial', 15))
     entrySurname.place(relx=0.7, rely=0.1, relwidth=0.25)
 
-    labelEmail = Label(frameSignUp, text="Email:", bg='white', font=('Arial', 25))
+    labelEmail = Label(frameSignUp, text="Email:",bg="#1b103a",  fg='white', font=('Arial', 25))
     labelEmail.place(relx=0.1, rely=0.2)
     entryEmail = Entry(frameSignUp, font=('Arial', 15))
     entryEmail.place(relx=0.3, rely=0.2, relwidth=0.4)
 
-    labelBirthday = Label(frameSignUp, text='Dogum ili:',bg='white', font=('Arial',25))
+    labelBirthday = Label(frameSignUp, text='Dogum tarixi:',bg="#1b103a", fg='white', font=('Arial',25))
     labelBirthday.place(relx=0.1, rely=0.3)
     months = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun","Iyul",
               "Avqust","Sentyabr", "Oktyabr", "Noyabr","Dekabr"]
-    days = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
-    years = [1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1962,1963,1964,1965,1966,
-             1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,
-             1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,
-             2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,
-             2018,2019,2020,2021,2022,2023,2024,2025]
+    days = list(range(1,32))
+    years = list(range(1950,2008))
     comboboxday = Combobox(frameSignUp, font=('arial',15),state='readonly', values=days)
     comboboxday.place(relx=0.25, rely=0.3, relwidth=0.1)
     comboboxmonth = Combobox(frameSignUp, font=('arial',15),state='readonly', values=months)
@@ -753,28 +834,28 @@ def formSignUp():
     comboboxyear = Combobox(frameSignUp, font=('arial',15),state='readonly', values=years)
     comboboxyear.place(relx=0.6, rely=0.3, relwidth=0.15)
 
-    labelGender = Label(frameSignUp,text='Gender:',bg='white',font=('arial',25))
+    labelGender = Label(frameSignUp,text='Gender:',bg="#1b103a",fg="white", font=('arial',25))
     labelGender.place(relx=0.1, rely=0.4)
     gendersecimleri = IntVar()
-    radiobuttonGender1 = Radiobutton(frameSignUp, text='Male',bg='white', font=('arial',15), value=1, variable=gendersecimleri)
+    radiobuttonGender1 = Radiobutton(frameSignUp, text='Male', font=('arial',15), value=1, variable=gendersecimleri)
     radiobuttonGender1.place(relx=0.25, rely=0.4)
-    radiobuttonGender2 = Radiobutton(frameSignUp, text='Female',bg='white', font=('arial', 15),value=2, variable=gendersecimleri)
+    radiobuttonGender2 = Radiobutton(frameSignUp, text='Female', font=('arial', 15),value=2, variable=gendersecimleri)
     radiobuttonGender2.place(relx=0.35, rely=0.4)
 
-    labelPassword = Label(frameSignUp, text="Password:", bg='white', font=('Arial', 25))
+    labelPassword = Label(frameSignUp, text="Password:",bg="#1b103a",fg="white", font=('Arial', 25))
     labelPassword.place(relx=0.1, rely=0.5)
     entryPassword = Entry(frameSignUp, font=('Arial', 15))
     entryPassword.place(relx=0.3, rely=0.5, relwidth=0.4)
 
-    labelConfirmpassword = Label(frameSignUp, text="Confirm password:", bg='white', font=('Arial', 25))
+    labelConfirmpassword = Label(frameSignUp, text="Confirm password:",bg="#1b103a", fg="white", font=('Arial', 25))
     labelConfirmpassword.place(relx=0.1, rely=0.6)
     entryConfrimpassword = Entry(frameSignUp,font=('Arial', 15))
     entryConfrimpassword.place(relx=0.35, rely=0.6, relwidth=0.4)
 
-    labelError = Label(frameSignUp, text="",fg='red', bg='white', font=('Arial', 12))
+    labelError = Label(frameSignUp, text="",fg='red',bg="#1b103a", font=('Arial', 12))
     labelError.place(relx=0.25, rely=0.75)
 
-    btnSignup = Button(frameSignUp, text="SignUp", image=signupButtonImage, font=('Arial', 15), bg='white', command=signup)
+    btnSignup = Button(frameSignUp, text="SignUp", image=signupButtonImage, font=('Arial', 15), command=signup)
     btnSignup.place(relx=0.6, rely=0.75, relwidth=0.15, relheight=0.07)
 
 
@@ -785,7 +866,7 @@ buttonLOGIN = Button(window,
                      font=('comic sans ms',20),
                      image=login_button_image,
                      command=formLogin)
-buttonLOGIN.place(relx=0.35, rely=0.2, relwidth=0.3, relheight=0.08)
+buttonLOGIN.place(relx=0.35, rely=0.2, relwidth=0.3, relheight=0.1)
 
 buttonSIGNUP = Button(window,
                       text='SignUp',
@@ -793,7 +874,7 @@ buttonSIGNUP = Button(window,
                       font=('comic sans ms',20),
                       image=signup_button_image,
                       command=formSignUp)
-buttonSIGNUP.place(relx=0.35, rely=0.35, relwidth=0.3, relheight=0.08)
+buttonSIGNUP.place(relx=0.35, rely=0.4, relwidth=0.3, relheight=0.1)
 
 
 
